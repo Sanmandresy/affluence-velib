@@ -1,0 +1,11 @@
+<h1 class="text-[2.75rem] leading-[1.05] font-semibold tracking-tight">
+  Où prendre un vélo&nbsp;?
+</h1>
+
+<ul class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+  @for (station of stations(); track station.id) {
+    <li>
+      <app-station-card [station]="station" />
+    </li>
+  }
+</ul>

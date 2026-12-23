@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  --color-ink: #15181c;
+  --color-muted: #565d66;
+  --color-dock: #d9dde2;
+  --color-electric: #3d74f0;
+  --color-alert: #a8380c;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink;
+  }
+}
