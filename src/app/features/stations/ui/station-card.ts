@@ -1,5 +1,5 @@
 import { Component, computed, input } from "@angular/core";
-import { Station } from "../data/station";
+import type { Station } from "../data/station";
 import { OccupancyBar } from "./occupancy-bar";
 
 @Component({

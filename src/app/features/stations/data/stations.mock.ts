@@ -1,6 +1,5 @@
-import { Station } from "./station";
+import type { Station } from "./station";
 
-// Temporary data: replaced by the Vélib API in a later step.
 export const STATIONS: Station[] = [
   { id: "1", name: "Bastille - Roquette", mechanicalBikes: 8, electricBikes: 4, docks: 19 },
   { id: "2", name: "Canal Saint-Martin", mechanicalBikes: 3, electricBikes: 2, docks: 22 },

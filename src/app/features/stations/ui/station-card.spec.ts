@@ -1,5 +1,5 @@
 import { TestBed } from "@angular/core/testing";
-import { Station } from "../data/station";
+import type { Station } from "../data/station";
 import { StationCard } from "./station-card";
 
 const station: Station = {

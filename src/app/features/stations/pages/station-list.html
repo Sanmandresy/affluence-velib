@@ -1,11 +1,35 @@
-<h1 class="text-[2.75rem] leading-[1.05] font-semibold tracking-tight">
-  Où prendre un vélo&nbsp;?
-</h1>
+<div class="flex flex-wrap items-end gap-x-12 gap-y-6">
+  <h1 class="flex-[1_1_20rem] text-[2.75rem] leading-[1.05] font-semibold tracking-tight">
+    Où prendre un vélo&nbsp;?
+  </h1>
+  <app-station-search class="flex flex-[1_1_20rem] flex-col gap-1" [(query)]="query" />
+</div>
 
-<ul class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-  @for (station of stations(); track station.id) {
+<div class="mt-10 mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+  <app-availability-filter [(availability)]="availability" />
+  <app-occupancy-legend />
+</div>
+
+<ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+  @for (station of visibleStations(); track station.id) {
     <li>
       <app-station-card [station]="station" />
     </li>
   }
 </ul>
+
+<div role="status">
+  @if (visibleStations().length === 0) {
+    <div class="flex flex-col items-start gap-3 border-t border-ink py-8">
+      <h2 class="text-2xl leading-tight font-semibold">Aucune station trouvée</h2>
+      <p class="text-muted">Vérifiez l'orthographe ou élargissez votre recherche.</p>
+      <button
+        class="mt-3 min-h-12 cursor-pointer rounded-sm bg-ink px-5 font-medium text-white"
+        type="button"
+        (click)="resetFilters()"
+      >
+        Voir toutes les stations
+      </button>
+    </div>
+  }
+</div>
