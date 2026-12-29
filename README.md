@@ -1,59 +1,29 @@
-# AffluenceVelib
+# Affluence Vélib
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Trouver une station Vélib' avec des vélos ou des places libres, à partir des données en temps réel de [Paris Data](https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/).
 
-## Development server
+- Recherche sans tenir compte des accents ni des majuscules, et filtres de disponibilité
+- Page de détail par station
+- Recherche et filtre dans l'URL, donc partageables
+- États de chargement, d'erreur, de quota dépassé et de liste vide
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancer le projet
 
 ```bash
-ng generate component component-name
+bun install
+bun start     # http://localhost:4200
+bun run test
+bun run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Stack
 
-```bash
-ng generate --help
-```
+Angular 22 (signals, `httpResource`), TypeScript, Tailwind CSS 4, Vitest.
 
-## Building
+## Choix techniques
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Un seul endroit connaît l'API** : `features/stations/data` convertit les réponses en `Station`. Les composants de `ui` ne font aucun appel.
+- **Un appel par minute au maximum** : la source est mise à jour chaque minute, donc « Actualiser » n'apparaît qu'après ce délai.
+- **Filtrage dans le navigateur** : l'API renvoie toutes les stations en une fois, la recherche ne coûte aucune requête.
+- **30 stations à la fois** : afficher environ 1 500 cartes d'un coup ralentirait la page.
+- **Pas de SSR** : les disponibilités changent en permanence et l'app n'a pas besoin de référencement.
