@@ -1,4 +1,5 @@
 import { TestBed } from "@angular/core/testing";
+import { provideRouter } from "@angular/router";
 import type { Station } from "../data/station";
 import { StationCard } from "./station-card";
 
@@ -8,6 +9,7 @@ const station: Station = {
   mechanicalBikes: 8,
   electricBikes: 4,
   docks: 19,
+  capacity: 32,
 };
 
 async function render(overrides: Partial<Station> = {}): Promise<HTMLElement> {
@@ -18,6 +20,15 @@ async function render(overrides: Partial<Station> = {}): Promise<HTMLElement> {
 }
 
 describe("StationCard", () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+  });
+
+  it("links to the detail page", async () => {
+    const card = await render();
+    expect(card.querySelector("a")?.getAttribute("href")).toBe("/stations/1");
+  });
+
   it("adds up mechanical and electric bikes", async () => {
     const card = await render();
     expect(card.textContent).toContain("Bastille - Roquette");

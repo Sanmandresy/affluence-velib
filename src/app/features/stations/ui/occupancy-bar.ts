@@ -1,8 +1,8 @@
 import { Component, computed, input } from "@angular/core";
-import type { Station } from "../data/station";
+import { type Station, totalBikes } from "../data/station";
 
 @Component({
-  host: { "aria-hidden": "true", class: "flex h-1.5 bg-dock" },
+  host: { "aria-hidden": "true", class: "flex bg-dock" },
   selector: "app-occupancy-bar",
   template: `
     <span class="bg-ink" [style.width.%]="mechanicalShare()"></span>
@@ -16,8 +16,7 @@ export class OccupancyBar {
   protected readonly electricShare = computed(() => this.share(this.station().electricBikes));
 
   private share(count: number): number {
-    const { mechanicalBikes, electricBikes, docks } = this.station();
-    const total = mechanicalBikes + electricBikes + docks;
+    const total = totalBikes(this.station()) + this.station().docks;
     return total === 0 ? 0 : (count / total) * 100;
   }
 }

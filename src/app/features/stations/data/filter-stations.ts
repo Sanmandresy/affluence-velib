@@ -1,6 +1,8 @@
-import type { Station } from "./station";
+import { type Station, totalBikes } from "./station";
 
-export type Availability = "all" | "bikes" | "docks";
+export const AVAILABILITIES = ["all", "bikes", "docks"] as const;
+
+export type Availability = (typeof AVAILABILITIES)[number];
 
 export function filterStations(
   stations: Station[],
@@ -19,7 +21,7 @@ function isAvailable(station: Station, availability: Availability): boolean {
     case "all":
       return true;
     case "bikes":
-      return station.mechanicalBikes + station.electricBikes > 0;
+      return totalBikes(station) > 0;
     case "docks":
       return station.docks > 0;
   }

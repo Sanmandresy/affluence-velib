@@ -1,0 +1,87 @@
+<header class="mb-10 flex">
+  <a
+    class="flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline"
+    queryParamsHandling="preserve"
+    routerLink="/"
+  >
+    <span aria-hidden="true">←</span>
+    Toutes les stations
+  </a>
+</header>
+
+<main>
+  @if (station(); as station) {
+    <h1 class="text-[2.75rem] leading-[1.05] font-semibold tracking-tight">{{ station.name }}</h1>
+    <p class="mt-2 text-muted">Mis à jour à {{ api.loadedAt() | date: "HH:mm" }}</p>
+
+    <div class="mt-10 flex items-end justify-between gap-6 text-lg tabular-nums">
+      <p>
+        <span class="block text-[6.5rem] leading-[0.9] font-semibold tracking-tighter">
+          {{ bikes() }}
+        </span>
+        <span class="mt-3 block">{{ bikes() > 1 ? "vélos disponibles" : "vélo disponible" }}</span>
+      </p>
+      <p class="text-right text-muted">
+        <span class="block text-[2.75rem] leading-[0.9] font-semibold tracking-tight">
+          {{ station.docks }}
+        </span>
+        <span class="mt-3 block">{{ station.docks > 1 ? "places libres" : "place libre" }}</span>
+      </p>
+    </div>
+
+    <app-occupancy-bar class="mt-4 h-4" [station]="station" />
+
+    <div class="mt-10 flex flex-wrap items-start gap-x-10 gap-y-8">
+      <dl class="flex-[999_1_20rem] tabular-nums">
+        <div class="flex justify-between gap-4 border-t border-ink py-3.5">
+          <dt class="flex items-center gap-2.5">
+            <span class="size-3 bg-ink"></span>
+            Vélos mécaniques
+          </dt>
+          <dd class="font-semibold">{{ station.mechanicalBikes }}</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-t border-dock py-3.5">
+          <dt class="flex items-center gap-2.5">
+            <span class="size-3 bg-electric"></span>
+            Vélos électriques
+          </dt>
+          <dd class="font-semibold">{{ station.electricBikes }}</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-y border-dock py-3.5">
+          <dt>Capacité de la station</dt>
+          <dd class="font-semibold">{{ station.capacity }}</dd>
+        </div>
+      </dl>
+
+      @if (mapUrl(); as mapUrl) {
+        <a
+          class="flex min-h-13 flex-[1_1_17.5rem] items-center justify-center rounded-sm bg-ink px-6 font-medium text-white"
+          rel="noopener"
+          target="_blank"
+          [href]="mapUrl"
+        >
+          Voir sur la carte
+        </a>
+      }
+    </div>
+  } @else if (api.stations()) {
+    <div class="flex flex-col items-start gap-3 border-t border-ink py-8">
+      <h1 class="text-[2rem] leading-tight font-semibold tracking-tight">Station introuvable</h1>
+      <p class="text-muted">Cette station n'existe pas ou n'est plus en service.</p>
+      <a
+        class="mt-3 flex min-h-12 items-center rounded-sm bg-ink px-5 font-medium text-white"
+        routerLink="/"
+      >
+        Voir toutes les stations
+      </a>
+    </div>
+  } @else if (api.isLoading()) {
+    <div aria-label="Chargement de la station" class="motion-safe:animate-pulse" role="status">
+      <div class="h-11 w-3/5 bg-dock/60"></div>
+      <div class="mt-16 h-24 w-32 bg-dock/60"></div>
+      <div class="mt-10 h-4 bg-dock/60"></div>
+    </div>
+  } @else {
+    <app-load-error [quotaExceeded]="api.isQuotaExceeded()" (retry)="api.refresh()" />
+  }
+</main>

@@ -1,5 +1,5 @@
-import type { StationRecord } from "./stations-api";
 import { STATIONS } from "./stations.mock";
+import type { StationRecord } from "./stations-api";
 
 export const STATION_RECORDS: StationRecord[] = STATIONS.map((station) => ({
   stationcode: station.id,
@@ -9,4 +9,8 @@ export const STATION_RECORDS: StationRecord[] = STATIONS.map((station) => ({
   mechanical: station.mechanicalBikes,
   ebike: station.electricBikes,
   numdocksavailable: station.docks,
+  capacity: station.capacity,
+  coordonnees_geo: station.location
+    ? { lat: station.location.latitude, lon: station.location.longitude }
+    : null,
 }));

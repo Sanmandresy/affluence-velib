@@ -1,5 +1,11 @@
-<article class="flex flex-col gap-4 border-t border-ink pt-5 pb-7">
-  <h2 class="text-lg leading-snug font-semibold">{{ station().name }}</h2>
+<a
+  class="group flex flex-col gap-4 border-t border-ink pt-5 pb-7"
+  queryParamsHandling="preserve"
+  [routerLink]="['/stations', station().id]"
+>
+  <h2 class="text-lg leading-snug font-semibold underline-offset-4 group-hover:underline">
+    {{ station().name }}
+  </h2>
 
   <div class="flex items-baseline justify-between gap-4">
     @if (bikes() > 0) {
@@ -20,5 +26,5 @@
     </p>
   </div>
 
-  <app-occupancy-bar [station]="station()" />
-</article>
+  <app-occupancy-bar class="h-1.5" [station]="station()" />
+</a>
