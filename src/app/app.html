@@ -1,7 +1,12 @@
-<div class="mx-auto flex max-w-300 flex-col gap-10 px-5 pt-6 pb-16">
-  <header class="flex min-h-11 items-center font-semibold">Affluence Vélib</header>
+<div class="mx-auto max-w-300 px-5 pt-6 pb-16">
+  <router-outlet />
 
-  <main>
-    <router-outlet />
-  </main>
+  <footer class="mt-16 text-sm text-muted">
+    Données&nbsp;:
+    <a
+      class="underline underline-offset-4"
+      href="https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/"
+      >Vélib' Métropole, Paris Data</a
+    >
+  </footer>
 </div>
